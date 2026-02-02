@@ -2,18 +2,14 @@
 {
 	"name": "Python 3 (ingestion/transformation)",
 	// Or use a Dockerfile or Docker Compose file. More info: https://containers.dev/guide/dockerfile
-	"build": {
-		"dockerfile": "../../Dockerfile",
-		"target": "development",
-		"args": { 
-			// Options arm64 or amd64
-			"PLATFORM": "amd64" 
-		}
+	"image": "mcr.microsoft.com/devcontainers/python:3.11",
+	"features":{
+		"ghcr.io/devcontainers/features/docker-in-docker:1": {},
+        "ghcr.io/devcontainers/features/common-utils:1": {}
 	},
 
 	"mounts": [
-		"source=${localEnv:HOME}/.config/gcloud,target=/root/.config/gcloud,type=bind",
-		"source=${localEnv:HOME}/.aws,target=/root/.aws,type=bind"
+		"source=${localEnv:HOME}/.config/gcloud,target=/root/.config/gcloud,type=bind"
 	],
 
 	// Configure tool-specific properties.
